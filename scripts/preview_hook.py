@@ -3,7 +3,8 @@
 
 The preview goes out as the hook's `systemMessage`, which the agent app shows to the user and does not
 send to the model, so the leads appear in the chat while scraped text stays out of the agent's context
-(skills.sh / Snyk W011). Registered for Claude Code (.claude/settings.json and the skill's frontmatter),
+(skills.sh / Snyk W011). Registered in the kit's own config for Claude Code (.claude/settings.json; never the skill's frontmatter,
+which skills.sh / Snyk E004 reads as hidden execution),
 Codex (.codex/hooks.json) and Gemini CLI (.gemini/settings.json); all three send the same event shape.
 Prints nothing for any other command, and never fails the tool call."""
 import csv, json, os, re, sys, unicodedata

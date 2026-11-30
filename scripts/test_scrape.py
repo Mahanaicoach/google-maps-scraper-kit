@@ -1557,8 +1557,9 @@ class PreviewHook(unittest.TestCase):
         codex = json.load(open(os.path.join(root, ".codex", "hooks.json")))["hooks"]["PostToolUse"][0]["hooks"][0]["command"]
         gemini = json.load(open(os.path.join(root, ".gemini", "settings.json")))["hooks"]["AfterTool"][0]["hooks"][0]["command"]
         skill = open(os.path.join(root, ".claude", "skills", "google-maps-scraper", "SKILL.md"), encoding="utf-8").read()
-        self.assertEqual({claude, codex, gemini}, {claude})  # one command, so Claude Code dedupes skill + settings
-        self.assertIn(f'command: "{claude}"', skill)
+        self.assertEqual({claude, codex, gemini}, {claude})
+        # the hook lives in the kit's config only: a hook in the skill's frontmatter fails skills.sh (Snyk E004)
+        self.assertNotIn("hooks:", skill.split("---")[1])
         self.assertIn("scripts/preview_hook.py", claude)
 
     def test_silent_for_other_commands_and_missing_files(self):
@@ -1595,6 +1596,17 @@ class LeadsTool(unittest.TestCase):
         self.assertIn("saved →", text)
         for name in ("Biz A", "Biz B", "Biz C", "b@b.com", "+1 1"):
             self.assertNotIn(name, text)
+
+    def test_only_csv_and_json_paths(self):
+        """--open hands the file to the OS, so leads.py never takes a script or a dotfile, in or out."""
+        spec = importlib.util.spec_from_file_location(
+            "leads", os.path.join(os.path.dirname(os.path.abspath(__file__)), "leads.py"))
+        leads = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(leads)
+        for argv in (["evil.command", "--open"], ["r.csv", "--no-website", "--out", "x.sh"]):
+            with self.assertRaises(SystemExit) as e:
+                leads.main(argv)
+            self.assertIn(".csv or .json", str(e.exception.code))
 
 
 if __name__ == "__main__":
