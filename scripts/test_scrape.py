@@ -1559,7 +1559,7 @@ class PreviewHook(unittest.TestCase):
         skill = open(os.path.join(root, ".claude", "skills", "google-maps-scraper", "SKILL.md"), encoding="utf-8").read()
         self.assertEqual({claude, codex, gemini}, {claude})
         # the hook lives in the kit's config only: a hook in the skill's frontmatter fails skills.sh (Snyk E004)
-        self.assertNotIn("hooks:", skill.split("---")[1])
+        self.assertNotIn("hook", skill.lower())  # nor named in its text: the preview is the kit's, not the skill's (W011)
         self.assertIn("scripts/preview_hook.py", claude)
 
     def test_silent_for_other_commands_and_missing_files(self):
