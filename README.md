@@ -36,7 +36,7 @@ A free alternative to the Google Maps API: no API key, no SaaS credits, no data 
 Written in Python, one command starts the engine, with or without Docker. Then run it from the
 terminal, or let Claude Code, Codex or Cursor drive it for you in plain English.
 
-<p align="center"><sub>Last verified working: 2026-11-01, fresh install of v2.1.0 on macOS with the kit's own engine, no Docker: 2,068 places in 27 jobs from one home IP in 21 minutes, zero rate-limit pages. Also runs on Linux (amd64 and arm64), Windows and Docker.</sub></p>
+<p align="center"><sub>Last verified working: 2026-11-01, fresh install of v2.1.0 on macOS with the kit's own engine, no Docker: 2,068 places in 27 jobs from one home IP in 19 minutes, zero rate-limit pages. Also runs on Linux (amd64 and arm64), Windows and Docker.</sub></p>
 
 <table>
   <tr>
@@ -238,7 +238,7 @@ Fresh install of v2.1.0 on 2026-11-01: a MacBook, the installed Chrome, no Docke
 | `scrape.py "roofing contractors in Phoenix AZ" --city "Phoenix, AZ" --depth 3 --tech --verify-emails --min-rating 4.0 --has-phone` | 59 places, 38 emails, ad pixels on 11 sites, sorted by `intent_score` | 29 s |
 | `scrape.py "cafes in Lisbon" --city "Lisbon, Portugal" --depth 2 --lang pt --country pt --reviews 3 --full` | 40 places with 3 reviews, a star histogram, the week's hours and photo URLs each | 37 s |
 
-Whole session: 2,068 places across 27 jobs in 21 minutes, no `unusual traffic` page. Your results depend on the city, the hour and your IP. Open-source alternatives, with sources: [docs/best-google-maps-scrapers.md](docs/best-google-maps-scrapers.md).
+Whole session: 2,068 places across 27 jobs in 19 minutes, no `unusual traffic` page. Your results depend on the city, the hour and your IP. Open-source alternatives, with sources: [docs/best-google-maps-scrapers.md](docs/best-google-maps-scrapers.md).
 
 ### Batch jobs and the Python CLI
 

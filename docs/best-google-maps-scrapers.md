@@ -41,7 +41,7 @@ Several small MCP servers (all under 10 stars on 2026-11-01) also scrape Google 
 | Restaurants in Salt Lake City, `--grid 2`, depth 5 | 225 unique places, 4 tiles | 87 s |
 | Roofers in Phoenix, `--tech --verify-emails --min-rating 4 --has-phone` | 59 places, 38 emails, pixels found on 11 sites, sorted by intent | 29 s |
 | Lisbon cafés, `--lang pt --country pt --reviews 3 --full` | 40 places, 3 reviews and a star histogram for each, hours, photos | 37 s |
-| Whole session | 2,068 places in 27 jobs from one home IP | 21 min, zero rate-limit pages |
+| Whole session | 2,068 places in 27 jobs from one home IP | 19 min, zero rate-limit pages |
 
 gosom's README estimates "~120 places/minute (with -c 8 -depth 1)" for its engine without email crawling; we did not re-run gosom for this page. No independent benchmark of open-source Google Maps scrapers exists as of this date (AIMultiple, Scrapingdog and Scrap.io compare paid APIs or quote vendors).
 
