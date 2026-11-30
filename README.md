@@ -25,17 +25,18 @@
   <a href="#faq"><b>FAQ</b></a>
 </p>
 
-<p align="center"><sub>Last verified working: 2026-11-01, fresh install of v2.1.0 on macOS with the kit's own engine, no Docker: 2,068 places in 27 jobs from one home IP in 21 minutes, zero rate-limit pages. Also runs on Linux (amd64 and arm64), Windows and Docker.</sub></p>
-
 **A free, open-source Google Maps scraper for lead generation that runs on your own machine.**
-Name a business type and a city. Get back an outreach-ready CSV with name, phone, email, website,
-category, address, rating and review count, plus Instagram, Facebook, LinkedIn, TikTok, YouTube and X
-links when the site shows them. Add `--no-socials` to skip those, or `--no-website` for the businesses
-that still need a site.
+Name a business type and a city. Get back an outreach-ready CSV of business leads from Google Maps
+listings: name, phone number, email, website, category, address, rating and review count, plus
+Instagram, Facebook, LinkedIn, TikTok, YouTube and X links when the site shows them. It works as a
+Google Maps email extractor by default, `--no-website` finds businesses without a website, and
+`--tech` flags who already pays for Meta or Google ads.
 
-No Google Maps API key, no SaaS credits, no data leaving your computer. One command starts the
-engine, with or without Docker. Then run it from the terminal, or let Claude Code, Codex or Cursor
-drive it for you in plain English.
+A free alternative to the Google Maps API: no API key, no SaaS credits, no data leaving your computer.
+Written in Python, one command starts the engine, with or without Docker. Then run it from the
+terminal, or let Claude Code, Codex or Cursor drive it for you in plain English.
+
+<p align="center"><sub>Last verified working: 2026-11-01, fresh install of v2.1.0 on macOS with the kit's own engine, no Docker: 2,068 places in 27 jobs from one home IP in 21 minutes, zero rate-limit pages. Also runs on Linux (amd64 and arm64), Windows and Docker.</sub></p>
 
 <table>
   <tr>
