@@ -56,6 +56,9 @@ def main(argv=None):
     ap.add_argument("--out", help="output path (default: <file>-filtered.csv)")
     ap.add_argument("--open", action="store_true", help="open the file in the default app (Excel, Numbers…)")
     a = ap.parse_args(argv)
+    for p in (a.file, a.out):  # read, write and --open only data files: never a script or a dotfile
+        if p and os.path.splitext(p)[1].lower() not in (".csv", ".json"):
+            sys.exit("✗ leads.py reads and writes .csv or .json files only.")
 
     rows = load(a.file)
     print(f"▶ {os.path.basename(a.file)}\n{counts(rows)}")
