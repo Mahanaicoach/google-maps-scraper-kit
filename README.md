@@ -56,7 +56,7 @@ terminal, or let Claude Code, Codex or Cursor drive it for you in plain English.
 | 🏆 Compare it with gosom, omkarcloud, Apify, Outscraper and chat AIs | [How it compares](#how-it-compares) and [the open-source comparison](docs/best-google-maps-scrapers.md) |
 | 🧑‍🍳 Follow a worked recipe for dentists, roofers or restaurants | [Guides and recipes](docs/README.md) |
 
-<sub>Sponsored by [Swiftproxy](https://www.swiftproxy.net/?ref=googlemapsscraperkit) and [SerpApi](https://serpapi.com/maps-scraper-kit-github). Paid placements; details [below](#sponsored-by).</sub>
+<sub>Sponsored by [Swiftproxy](https://www.swiftproxy.net/?ref=googlemapsscraperkit), [RapidProxy](https://www.rapidproxy.io/?ref=kit) and [SerpApi](https://serpapi.com/maps-scraper-kit-github). Paid placements; details [below](#sponsored-by).</sub>
 
 ---
 
@@ -150,6 +150,17 @@ Full walkthrough, platform notes and troubleshooting: [SETUP.md](SETUP.md).
 90M+ residential IPs across 220+ locations, rotating or static, over HTTP(S) and SOCKS5, so big
 Google Maps and multi-city jobs keep running. Use code `PROXY90` for 10% off.
 [**Try Swiftproxy →**](https://www.swiftproxy.net/?ref=googlemapsscraperkit)
+
+---
+
+### [RapidProxy](https://www.rapidproxy.io/?ref=kit) - Reliable proxies for Google Maps scraping
+
+<a href="https://www.rapidproxy.io/?ref=kit"><img src="assets/sponsors/rapidproxy.webp" alt="RapidProxy: 90M+ residential IPs with traffic that never expires" width="600"></a>
+
+Power your Google Maps data collection with 90M+ residential IPs across 195+ countries. Supports
+HTTP(S) and SOCKS5, rotating and sticky sessions, flexible geo-targeting and high concurrency for
+location-based data collection. Traffic never expires, with 99.99% uptime. Use code `RAPID10` for 10% off.
+[**Try RapidProxy →**](https://www.rapidproxy.io/?ref=kit)
 
 ---
 
