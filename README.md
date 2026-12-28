@@ -147,7 +147,7 @@ Full walkthrough, platform notes and troubleshooting: [SETUP.md](SETUP.md).
 
 <a href="https://www.swiftproxy.net/?ref=googlemapsscraperkit"><img src="assets/sponsors/swiftproxy.webp" alt="Swiftproxy: outreach-ready residential IPs for Google Maps lead generation" width="600"></a>
 
-90M+ residential IPs across 220+ locations, rotating or static, over HTTP(S) and SOCKS5, so big
+90M+ residential IPs across 195+ locations, rotating or static, over HTTP(S) and SOCKS5, so big
 Google Maps and multi-city jobs keep running. Use code `PROXY90` for 10% off.
 [**Try Swiftproxy →**](https://www.swiftproxy.net/?ref=googlemapsscraperkit)
 
