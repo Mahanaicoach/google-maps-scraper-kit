@@ -355,6 +355,7 @@ class PublicHostGuard(unittest.TestCase):
             with self.assertRaisesRegex(OSError, "non-public"):
                 scrape._public_connection(("example.com", 80))
             mock_socket.assert_not_called()
+
     def test_private_addresses_blocked(self):
         for host in ("localhost", "127.0.0.1", "10.0.0.5", "192.168.1.1", "169.254.169.254", "::1", ""):
             self.assertFalse(scrape._is_public_host(host), host)
@@ -506,11 +507,11 @@ class OwnsSite(unittest.TestCase):
         self.assertTrue(scrape.owns_site(f'<p>{filler}</p><a href="tel:+15128902933">Call</a>', PLUMBER_ROW))
         self.assertTrue(scrape.owns_site(f"<p>{filler} Call 512.890.2933</p>", PLUMBER_ROW))
 
-    def test_arabic_eastern_digits_and_bilingual_stems_keep_the_site(self):
-        ar_filler = "نقدم خدماتنا المميزة في مسقط وسلطنة عمان بأعلى معايير الجودة والاحترافية على مدار الساعة. " * 4
-        self.assertTrue(scrape.owns_site(f"<p>{ar_filler} اتصل بنا: ٥١٢.٨٩٠.٢٩٣٣</p>", PLUMBER_ROW))
-        self.assertTrue(scrape.owns_site(f"<p>{ar_filler} عِيَادَةُ الأَسْنَانِ التخصصية</p>",
-                                         {"website": "https://clinic.om", "phone": "+968 24 000000", "category": "Dental clinic"}))
+    def test_arabic_and_persian_phone_digits_keep_the_site(self):
+        filler = "نقدم خدماتنا المميزة في مسقط وسلطنة عمان بأعلى معايير الجودة والاحترافية على مدار الساعة. " * 4
+        self.assertFalse(scrape.owns_site(f"<p>{filler}</p>", PLUMBER_ROW))
+        self.assertTrue(scrape.owns_site(f"<p>{filler} اتصل بنا: ٥١٢.٨٩٠.٢٩٣٣</p>", PLUMBER_ROW))
+        self.assertTrue(scrape.owns_site(f"<p>{filler} ۵۱۲-۸۹۰-۲۹۳۳</p>", PLUMBER_ROW))
 
     def test_unsure_keeps_the_site(self):
         self.assertTrue(scrape.owns_site("", PLUMBER_ROW))

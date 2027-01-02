@@ -903,42 +903,19 @@ TOKEN = re.compile(r"[0-9a-f]{16,}")
 CATEGORY_STOP = {"store", "shop", "service", "services", "company", "center", "centre", "agency",
                  "office", "business", "and", "the", "for", "with"}
 TAG_RE = re.compile(r"<(script|style)\b[^>]{0,1000}>.{0,200000}?</\1>|<[^>]{0,2000}>", re.I | re.S)
-_AR_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
-_AR_DIACRITICS = re.compile(r"[\u064B-\u065F\u0670\u0640]")
-_AR_ALEF = str.maketrans("أإآ", "ااا")
-_BILINGUAL_STEMS = {
-    "dent": {"عياد", "اسنا", "طبيب"}, "clin": {"عياد", "مركز", "طبيب"},
-    "rest": {"مطعم", "ماكو", "مطبخ"}, "cafe": {"مقهى", "كافي", "قهوة"},
-    "hote": {"فندق", "شقق", "اقام"}, "gues": {"نزل", "ضياف", "فندق"},
-    "scho": {"مدرس", "معهد", "اكاد", "تعلي"}, "lang": {"لغات", "تعلي", "معهد"},
-    "beau": {"تجمي", "صالو", "سبا"}, "plum": {"سباك", "صيان"},
-}
-
-
-def _norm_ar(s):
-    return _AR_DIACRITICS.sub("", (s or "").translate(_AR_DIGITS).translate(_AR_ALEF))
+_AR_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")  # Arabic and Persian digits
 
 
 def owns_site(page, row):
     """False only when the homepage plainly belongs to someone else; True when unsure (no page, under
     200 characters of text, or a row with neither a phone nor a category)."""
     page = (page or "")[:400_000]
-    text = _norm_ar(" ".join(html.unescape(TAG_RE.sub(" ", page)).split()).lower())
+    text = " ".join(html.unescape(TAG_RE.sub(" ", page)).split()).lower()
     if len(text) < 200:
         return True
     digits = re.sub(r"\D", "", (row.get("phone") or "").translate(_AR_DIGITS))
-    cat_norm = _norm_ar((row.get("category") or "").lower())
-    stems = set()
-    for w in re.findall(r"[^\W\d_]{3,}", cat_norm):
-        if w in CATEGORY_STOP:
-            continue
-        w_clean = w[2:] if w.startswith("ال") and len(w) >= 5 else w
-        if len(w_clean) >= 4:
-            st = w_clean[:4]
-            stems.add(st)
-            stems.update(_BILINGUAL_STEMS.get(st, ()))
-        elif any("\u0600" <= c <= "\u06FF" for c in w_clean) and len(w_clean) >= 3:
-            stems.add(w_clean)
+    stems = {w[:4] for w in re.findall(r"[^\W\d_]{4,}", (row.get("category") or "").lower())
+             if w not in CATEGORY_STOP}
     if len(digits) < 7 and not stems:
         return True
     page_digits = re.sub(r"\D", "", page.translate(_AR_DIGITS))

@@ -414,7 +414,7 @@ class Emails(unittest.TestCase):
     def test_private_peer_and_redirect_refused(self):
         srv = socket.socket()
         srv.bind(("127.0.0.1", 0))
-       srv.listen(1)
+        srv.listen(1)
         srv.settimeout(0.15)
         with self.assertRaisesRegex(OSError, "non-public"):
             jobs._public_connection(srv.getsockname())
