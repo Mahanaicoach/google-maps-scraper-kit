@@ -45,7 +45,7 @@ Skipping the API also skips its guarantees. These are the limits you accept inst
 
 - Google can rate-limit you. Heavy use without proxies can get your IP temporarily rate-limited for minutes to hours. Your Google account is not affected.
 - Add proxies for large or repeated runs: `--proxy` takes `http`, `https`, `socks5` or `socks5h` URLs, with `user:pass@` on `http` and `https` only. Repeat it and the keywords take turns; a keyword Google refuses is retried through the next proxy.
-- Google Maps stops at about 120 listings per search. Add `--grid 3` to split the city into 9 map tiles, with duplicates removed.
+- Google Maps stops at about 120 listings per search. Add `--grid 3` to split the city into 9 map tiles, with duplicates removed ([measured](google-maps-more-than-120-results.md)).
 - Emails appear only when a business publishes one on its website.
 - Scraping Google Maps is against Google's Terms of Service, so read [Responsible use](../README.md#responsible-use) before you run large jobs.
 
