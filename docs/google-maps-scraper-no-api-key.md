@@ -5,6 +5,8 @@ It drives a headless browser against the public Google Maps site and returns a C
 
 ## Run it
 
+Open a terminal (macOS: Terminal; Windows: PowerShell). On Windows, type `py` in place of `python3`.
+
 ```bash
 git clone https://github.com/Mahanaicoach/google-maps-scraper-kit.git
 cd google-maps-scraper-kit
