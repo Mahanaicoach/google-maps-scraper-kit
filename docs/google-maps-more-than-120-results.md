@@ -2,13 +2,13 @@
 
 Google Maps stops a search at about 120 results, however far you scroll. To get more, split the city
 into smaller map areas, run the same search in each one, and remove the duplicates. The free
-[Google Maps Scraper Kit](../README.md) does that with one flag:
+[Google Maps Scraper Kit](../README.md) does that with one flag, `--grid` (setup is [below](#do-it-step-by-step)):
 
 ```bash
-python3 scripts/scrape.py "dentists in Denver CO" --city "Denver, CO" --grid 2 --depth 20
+python3 scripts/scrape.py "dentists in Denver CO" --city "Denver, CO" --grid 2 --depth 20 --no-email --no-socials
 ```
 
-Measured on 2027-01-02 from one home connection: the plain search stopped at **120** dentists. The same
+Measured on 2027-01-02 from one home connection, without reading the business websites: the plain search stopped at **120** dentists. The same
 search with `--grid 2` returned **248**, with duplicates removed, in 1 min 55 s.
 
 ## Why Google Maps stops at 120
@@ -31,7 +31,7 @@ for one search.
 
 ## Do it step by step
 
-You need Python 3.9 or newer and Google Chrome. On Windows, type `py` in place of `python3`.
+You need [Python 3.9 or newer](https://www.python.org/downloads), [git](https://git-scm.com) and Google Chrome. On Windows, type `py` in place of `python3`.
 
 1. Get the kit and start its engine:
 
@@ -41,8 +41,8 @@ You need Python 3.9 or newer and Google Chrome. On Windows, type `py` in place o
    python3 scripts/engine.py start
    ```
 
-2. Run one plain search. If it returns well under 100 places, Google has shown you everything and you
-   do not need a grid:
+2. Run one plain search. If it returns well under 100 places, there may be no more, or Google may
+   have cut the run short. Run it once more before you decide:
 
    ```bash
    python3 scripts/scrape.py "dentists in Denver CO" --city "Denver, CO" --depth 20 --no-email --no-socials
@@ -55,23 +55,25 @@ You need Python 3.9 or newer and Google Chrome. On Windows, type `py` in place o
    python3 scripts/scrape.py "dentists in Denver CO" --city "Denver, CO" --grid 3 --depth 20 --no-email --no-socials
    ```
 
-4. If tiles still come back full, let the kit split them:
+4. Read the lines the grid prints. `cell 3/9: 120 rows` means that tile is full, and 100 rows or more
+   counts as full. Let the kit split full tiles into 4. With a 3 x 3 grid that is at most 45 searches:
 
    ```bash
    python3 scripts/scrape.py "restaurants in Denver CO" --city "Denver, CO" --deep-scan --depth 20 --no-email --no-socials
    ```
 
-The result is one CSV file. Each place appears once, matched on Google's own place ID, and places
-outside the city's rectangle on the map are dropped.
+The result is one CSV file in the kit folder, named `results-<code>.csv`. Open it in Excel or Google
+Sheets. Each place appears once, matched on Google's own place ID, and places far outside the city are
+dropped.
 
 ## Measured results
 
 | Search | Plain search | With a grid |
 |---|---|---|
-| Dentists in Denver (2027-01-02) | 120 places, 31 s | `--grid 2 --depth 20`: 248 places, 1 min 55 s |
+| Dentists in Denver, `--depth 20` (2027-01-02) | 120 places, 31 s | `--grid 2`: 248 places, 1 min 55 s |
 | Restaurants in Manhattan (2026-11-01) | 119 places, 34 s | `--grid 3 --depth 6`: 471 places, 5 min 21 s |
 
-One run each, without proxies. Your numbers depend on the city and the day.
+One run each, `--no-email --no-socials`, without proxies. Your numbers depend on the city and the day.
 
 ## What to expect
 
@@ -79,12 +81,15 @@ One run each, without proxies. Your numbers depend on the city and the day.
 - **Bigger is not always better.** `--grid` goes up to 10, which is 100 searches. Start with 2 or 3.
 - **Google can slow you down.** Many searches from one connection can get it limited for minutes to
   hours. Add `--proxy` for large or repeated runs.
+- **Results vary from run to run.** On 2027-01-02 one search returned 120 places, and the same search
+  right after it returned 20. If a result looks far too small, run it again.
 - **No tool can promise every business.** Google decides what each search shows.
 - Scraping Google Maps is against Google's Terms of Service, and phone numbers and emails are personal
   data. Read [Responsible use](../README.md#responsible-use) first.
 
 ## Related
 
+- [Find businesses without a website](find-businesses-without-a-website.md)
 - [Google Maps email scraper](google-maps-email-scraper.md)
 - [Every flag of the Python command](google-maps-scraper-python.md)
 - [Kit README](../README.md)

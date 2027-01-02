@@ -28,12 +28,12 @@
 **A free, open-source Google Maps scraper for lead generation that runs on your own computer.** Type a
 business type and a city. You get a CSV of local business leads: name, phone number, email, website, category, address,
 rating and review count, plus Instagram, Facebook, LinkedIn, TikTok, YouTube and X links when the
-site shows them. In one measured run, "dentists in Denver" gave 100 businesses, 98 phone numbers and
+site shows them. It works as a Google Maps email extractor, and `--no-website` finds businesses without
+a website. In one measured run, "dentists in Denver" gave 100 businesses, 98 phone numbers and
 42 emails in 44 seconds ([command](#measured-not-estimated)).
 
 It is a free alternative to the Google Maps API: no API key, no credits, and your results stay on your
-computer. It is written in Python and needs only Python and Chrome; Docker is optional. Run it from the
-terminal, from a form in your browser, or let Claude Code, Codex or Cursor run it in plain English.
+computer. It is written in Python, uses the Chrome you already have, and needs no Docker. Run it from the terminal, from a form in your browser, or let Claude Code, Codex or Cursor run it in plain English.
 
 <p align="center"><sub>Last verified working: 2027-01-02 on macOS, no Docker: the quick start returned 40 places, 24 emails and 31 with a social profile in 25 seconds. Longest measured session (v2.1.0, 2026-11-01): 2,068 places in 27 jobs from one home IP in 19 minutes, zero rate-limit pages. Also runs on Linux (amd64 and arm64), Windows and Docker.</sub></p>
 
@@ -51,6 +51,7 @@ terminal, from a form in your browser, or let Claude Code, Codex or Cursor run i
 | 🚀 Get a lead list in the next 5 minutes | [Quick start](#quick-start) |
 | 📧 Scrape emails from Google Maps listings | [Google Maps email scraper](docs/google-maps-email-scraper.md) |
 | 🗺️ Get more than 120 results from Google Maps | [How to pass the 120 limit](docs/google-maps-more-than-120-results.md) |
+| 🕸️ Find businesses without a website | [List businesses with no website](docs/find-businesses-without-a-website.md) |
 | 🔑 Scrape Google Maps without an API key | [No API key, no quota](docs/google-maps-scraper-no-api-key.md) |
 | 🐍 Scrape Google Maps with Python | [Every CLI flag](docs/google-maps-scraper-python.md) |
 | 🤖 Let an AI agent run the scrape | [Scrape with Claude Code](docs/scrape-google-maps-leads-with-claude-code.md) |
@@ -63,7 +64,7 @@ terminal, from a form in your browser, or let Claude Code, Codex or Cursor run i
 
 ## Quick start
 
-Requires Python 3.9 or newer and Google Chrome (or Chromium, Edge or Brave). The engine and the
+Requires [Python 3.9 or newer](https://www.python.org/downloads), [git](https://git-scm.com) and Google Chrome (or Chromium, Edge or Brave). The engine and the
 scripts use the Python standard library by default. Optional website rendering adds Playwright
 ([setup](SETUP.md#optional-website-rendering-playwright)); the basic crawl needs no pip install. No browser
 installed? The first start downloads Chrome for Testing once, about 100 MB, checked against a pinned
@@ -362,6 +363,7 @@ One page per job, with the exact commands. Index: [docs/README.md](docs/README.m
 
 - [Google Maps email scraper: how the kit finds business emails](docs/google-maps-email-scraper.md)
 - [How to get more than 120 results from Google Maps](docs/google-maps-more-than-120-results.md)
+- [How to find businesses without a website on Google Maps](docs/find-businesses-without-a-website.md)
 - [Google Maps scraper in Python: every CLI flag](docs/google-maps-scraper-python.md)
 - [Google Maps scraper without an API key](docs/google-maps-scraper-no-api-key.md)
 - [Scrape Google Maps leads with Claude Code](docs/scrape-google-maps-leads-with-claude-code.md)

@@ -1,20 +1,35 @@
-# Google Maps scraper in Python: the kit's dependency-free CLI
+# Google Maps scraper in Python: free, no API key, no pip install
 
-`scripts/scrape.py` is a free Google Maps scraper Python CLI that turns a keyword and a place into a lead CSV, using the standard library by default.
-It drives the kit's own engine running on your machine, so no Maps API key is needed. The default crawl needs no pip install; optional website rendering uses Playwright.
-
-## Run it
-
-Start the engine, which is the kit's own (`engine/`, Python and a headless Chrome), then call the script:
+This Google Maps scraper is a Python command that turns a search and a city into a CSV of businesses. It
+uses only the Python standard library and the Chrome you already have, so there is nothing to `pip
+install` and no Maps API key. Copy these four lines into a terminal:
 
 ```bash
+git clone https://github.com/Mahanaicoach/google-maps-scraper-kit.git
+cd google-maps-scraper-kit
 python3 scripts/engine.py start
-python3 scripts/scrape.py "gyms in Miami FL" 25.7617 -80.1918 --depth 5
 python3 scripts/scrape.py "cafes in Austin TX" --city "Austin, TX" --depth 5
-python3 scripts/scrape.py --keywords-file examples/queries.example.txt --city "Denver, CO"
 ```
 
-On Windows, run the same commands with `py` in place of `python3`. The engine needs Python 3.9 or newer and an installed Chrome, Chromium, Edge or Brave; with none, `engine.py start` downloads Chrome for Testing once (about 100 MB, pinned by SHA-256). With Docker, `docker compose up -d` runs the same engine in a container instead of the `engine.py` line.
+Measured on 2026-11-01: the same command for dentists in Denver returned 100 places, 98 phone numbers and
+42 emails in 44 seconds. On Windows, type `py` in place of `python3`.
+
+## More ways to run it
+
+```bash
+python3 scripts/scrape.py "gyms in Miami FL" 25.7617 -80.1918 --depth 5
+python3 scripts/scrape.py --keywords-file examples/queries.example.txt --city "Denver, CO"
+python3 scripts/scrape.py "dentists in Denver CO" --city "Denver, CO" --out dentists.json
+```
+
+The first uses coordinates instead of a city name, the second runs every line of a file as one job, and the
+third writes JSON, which `json.load` reads straight into your own Python code.
+
+You need [Python 3.9 or newer](https://www.python.org/downloads), [git](https://git-scm.com) and Chrome,
+Chromium, Edge or Brave. With none installed, `engine.py start`
+downloads Chrome for Testing once (about 100 MB, checked against a pinned SHA-256). With Docker,
+`docker compose up -d` runs the same engine in a container instead of the `engine.py` line. Optional
+website rendering uses Playwright ([setup](../SETUP.md#optional-website-rendering-playwright)).
 
 ## Every flag
 
@@ -63,7 +78,7 @@ Illustrative rows only:
 
 ## What to expect
 
-- Google Maps returns about 120 listings per search. Use `--grid 3` to cover a whole city past that cap, or `--deep-scan` to also split the tiles that hit it.
+- Google Maps returns about 120 listings per search. Use `--grid 3` to cover a whole city past that cap, or `--deep-scan` to also split the tiles that hit it: [how to get more than 120 results](google-maps-more-than-120-results.md).
 - Grid tiles run one at a time, so a grid is slower and more likely to trip rate limits than one search.
 - Emails appear only when a business publishes one on its website. Many rows will have an empty `emails` cell.
 - Heavy use without proxies can get your IP temporarily rate-limited by Google. Your Google account is not affected.

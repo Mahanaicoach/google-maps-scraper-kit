@@ -1,7 +1,16 @@
-# Google Maps email scraper: how the kit finds business emails
+# Google Maps email scraper: how to scrape emails from Google Maps for free
 
-The Google Maps Scraper Kit is a free Google Maps email scraper that runs on your own machine with no API key.
-Name a business type and a city, and you get a CSV of local businesses with their published contact emails next to phone, website and address.
+Google Maps listings have no email field. To get emails, you collect the listings first and then read
+each business's own website. The free [Google Maps Scraper Kit](../README.md) does both in one command,
+on your own computer, with no API key (setup is [below](#run-it)):
+
+```bash
+python3 scripts/scrape.py "dentists in Denver CO" --city "Denver, CO" --depth 5
+```
+
+Measured on 2026-11-01: 100 dentists, 98 phone numbers and **42 with an email address**, in 44 seconds.
+The result is a CSV file with the email next to the phone, website and address. A business that shows no
+email on its website gets an empty cell.
 
 ## How emails are found
 
@@ -18,14 +27,16 @@ When the crawl ends, the script prints one found-rate line: how many businesses 
 
 ## Run it
 
-Start the engine once, then run a search with `--city` so you can skip coordinates:
+You need [Python 3.9 or newer](https://www.python.org/downloads), [git](https://git-scm.com) and Google Chrome. Get the kit, start its engine once, then run a search:
 
 ```bash
+git clone https://github.com/Mahanaicoach/google-maps-scraper-kit.git
+cd google-maps-scraper-kit
 python3 scripts/engine.py start
 python3 scripts/scrape.py "dentists in Denver CO" --city "Denver, CO" --depth 5
 ```
 
-With Docker, `docker compose up -d` starts the same engine instead of the first line. On Windows, use `py` in place of `python3`.
+With Docker, `docker compose up -d` starts the same engine instead of the `engine.py` line. On Windows, use `py` in place of `python3`.
 
 Check homepages only for a quicker run, or skip emails entirely for the fastest run:
 
