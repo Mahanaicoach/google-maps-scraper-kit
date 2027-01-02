@@ -36,7 +36,7 @@ A free alternative to the Google Maps API: no API key, no SaaS credits, no data 
 Written in Python, one command starts the engine, with or without Docker. Then run it from the
 terminal, or let Claude Code, Codex or Cursor drive it for you in plain English.
 
-<p align="center"><sub>Last verified working: 2026-11-01, fresh install of v2.1.0 on macOS with the kit's own engine, no Docker: 2,068 places in 27 jobs from one home IP in 19 minutes, zero rate-limit pages. Also runs on Linux (amd64 and arm64), Windows and Docker.</sub></p>
+<p align="center"><sub>Last verified working: 2027-01-02 on macOS, no Docker: the quick start returned 40 places, 24 emails and 31 with a social profile in 25 seconds. Longest measured session (v2.1.0, 2026-11-01): 2,068 places in 27 jobs from one home IP in 19 minutes, zero rate-limit pages. Also runs on Linux (amd64 and arm64), Windows and Docker.</sub></p>
 
 <table>
   <tr>
@@ -242,7 +242,7 @@ Fresh install of v2.1.0 on 2026-11-01: a MacBook, the installed Chrome, no Docke
 
 | Command | Result | Wall time |
 |---|---|---|
-| `scrape.py "coffee shops in Austin TX" 30.2672 -97.7431 --depth 2` | 40 places, 11 emails, 16 with a social profile | 21 s |
+| `scrape.py "coffee shops in Austin TX" 30.2672 -97.7431 --depth 2` | 40 places, 24 emails, 31 with a social profile (re-run 2027-01-02) | 25 s |
 | `scrape.py "dentists in Denver CO" --city "Denver, CO" --depth 5` | 100 places, 98 phones, 42 emails, 63 with a social profile | 44 s |
 | `scrape.py "restaurants in Manhattan NY" 40.7580 -73.9855 --depth 20 --no-email --no-socials` | 119 places (Google's cap) | 34 s |
 | `scrape.py "restaurants in Manhattan NY" --city "Manhattan, NY" --grid 3 --depth 6 --no-email --no-socials` | 471 unique places, 9 tiles | 5 min 21 s |
@@ -322,35 +322,35 @@ One keyword per line. One job. One CSV.
 
 ## How it compares
 
-**14 of 14 green. No other Google Maps scraper we compared scores more than 5.** The kit is the only
-one that finds emails, social profiles and ad pixels by default, for free, without the data leaving your machine.
+The kit finds emails and social profiles by default, with nothing to install beyond Python and Chrome, and
+it is the only one in this table that reads the ad pixels on each business's website and ranks leads by them (`--tech`).
 
 ✅ built in and free · 🟡 partial, manual or paid · ❌ no · ➖ not applicable or not stated
 
-| | **This kit** | [gosom](https://github.com/gosom/google-maps-scraper) | [omkar&shy;cloud](https://github.com/omkarcloud/google-maps-scraper) | [zohaib&shy;bashir](https://github.com/zohaibbashir/Google-Maps-Scrapper) | [gaspa93](https://github.com/gaspa93/googlemaps-scraper) | [conor](https://github.com/conor-is-my-name/google-maps-scraper) | Apify, Out&shy;scraper |
+| | **This kit** | [gosom](https://github.com/gosom/google-maps-scraper) | [omkar&shy;cloud](https://github.com/omkarcloud/google-maps-scraper) | [userisaziz](https://github.com/userisaziz/google-maps-leads-scraper) | [zohaib&shy;bashir](https://github.com/zohaibbashir/Google-Maps-Scrapper) | [conor](https://github.com/conor-is-my-name/google-maps-scraper) | Apify, Out&shy;scraper |
 |---|---|---|---|---|---|---|---|
 | Price | ✅ Free | ✅ Free | 🟡 Freemium | ✅ Free | ✅ Free | ✅ Free | ❌ Per result |
 | Data stays local | ✅ | ✅ | 🟡 Cloud enrichment | ✅ | ✅ | ✅ | ❌ |
-| Setup | ✅ Python, Chrome | 🟡 Docker or binary | 🟡 App, account | 🟡 pip, Playwright | 🟡 pip, Chrome&shy;driver | 🟡 Docker | 🟡 Account, key |
-| Past Google's 120 cap | ✅ `--grid`, `--deep-scan` | 🟡 Manual bbox | ✅ | ❌ | ❌ | ❌ | ✅ |
-| Emails | ✅ On by default | 🟡 Flag, off by default | 🟡 Paid | ❌ | ❌ | ❌ | 🟡 Paid add-on |
-| Email check (MX) | ✅ `--verify-emails` | ❌ | 🟡 Paid | ❌ | ❌ | ❌ | 🟡 Paid add-on |
-| Social profiles | ✅ 6 networks, on by default | ❌ | 🟡 Paid | ❌ | ❌ | ❌ | 🟡 Paid add-on |
-| Ad pixels and lead score | ✅ `--tech` ranks leads | ❌ | 🟡 Yes/no ads field | ❌ | ❌ | ❌ | ❌ |
-| Lead filters | ✅ 6 filters and `--exclude` | 🟡 `-resume` only | ✅ | ❌ | ❌ | ❌ | 🟡 Varies |
-| Proxy rotation | ✅ Rotates on block | ✅ | ➖ | ❌ | ❌ | ❌ | ✅ |
-| Web UI | ✅ | ✅ | ✅ App | ❌ | ❌ | ❌ | ✅ |
-| REST API | ✅ Localhost only | ✅ | ✅ | ❌ | ❌ | ✅ | ✅ |
-| AI agent | ✅ Skill and 4 commands | 🟡 Needs Docker and Node | ❌ | ❌ | ❌ | ❌ | 🟡 Apify MCP |
-| Published speed | ✅ 100 leads with emails in 44 s | 🟡 ~120 a minute, emails off | ❌ | ❌ | ❌ | ❌ | ➖ |
-| **✅ count** | **14 / 14** | 5 | 4 | 2 | 2 | 3 | 4 |
+| Setup | ✅ Python, Chrome | 🟡 Docker or binary | 🟡 App, account | ✅ Desktop app | 🟡 pip, Playwright | 🟡 Docker | 🟡 Account, key |
+| Past Google's 120 cap | ✅ `--grid`, `--deep-scan` | ✅ Grid, automatic over MCP | ✅ | ✅ Tiles that split | ❌ | ❌ | ✅ |
+| Emails | ✅ On by default | 🟡 Flag, off by default | 🟡 Credits | ✅ | ❌ | ❌ | 🟡 Paid add-on |
+| Email check (MX) | ✅ `--verify-emails` | ➖ | 🟡 Credits | ✅ | ❌ | ❌ | 🟡 Paid add-on |
+| Social profiles | ✅ 6 networks, on by default | 🟡 6 networks, with the email flag | 🟡 Credits | ✅ | ❌ | ❌ | 🟡 Paid add-on |
+| Ad pixels and lead score | ✅ `--tech` ranks leads | ❌ | 🟡 Yes/no ads field | ➖ | ❌ | ❌ | ❌ |
+| Lead filters | ✅ 6 filters and `--exclude` | 🟡 `-skip-existing` | ✅ | ✅ In the app | ❌ | ❌ | 🟡 Varies |
+| Proxies | ✅ Rotates on block | ✅ | ➖ | ✅ | ❌ | ❌ | ✅ |
+| Web UI | ✅ | ✅ | ✅ App | ✅ App | ❌ | ❌ | ✅ |
+| REST API | ✅ Localhost only | ✅ | ✅ | 🟡 In its separate CLI | ❌ | ✅ | ✅ |
+| AI agent | ✅ Skill and 4 commands, no MCP server | ✅ MCP server and skill | ❌ | ✅ MCP server and skill | ❌ | ❌ | 🟡 Apify MCP |
+| Published speed | ✅ 100 leads with emails in 44 s | ➖ | ➖ | ✅ 224 leads, 88 with an email, in 106 s | ❌ | ❌ | ➖ |
 
-Facts about other tools come from their own README on 2026-11-02. The kit's numbers are measured, with
+Facts about other tools come from their own READMEs: gosom, omkarcloud and userisaziz on 2027-01-02, the
+rest on 2026-11-02. Nobody has run these side by side. The kit's numbers are measured, with
 the commands to reproduce them, in [Measured, not estimated](#measured-not-estimated). The full
 comparison is in [docs/best-google-maps-scrapers.md](docs/best-google-maps-scrapers.md).
 
 Ask a chat AI to "scrape Google Maps" and it hits a consent wall and JavaScript-rendered pages, so
-you get close to zero structured rows: on the table above it would score 1, for its free tier. This kit runs a real headless scraping engine locally and gives
+you get close to zero structured rows. This kit runs a real headless scraping engine locally and gives
 the agent a precise operating manual for it.
 
 ---
@@ -371,7 +371,7 @@ One page per job, with the exact commands. Index: [docs/README.md](docs/README.m
 ## FAQ
 
 ### What is the best free Google Maps scraper on GitHub?
-For lead lists with contact data, this kit: it is the only open-source scraper that returns emails and social profiles by default, needs no Docker, API key or pip install, and gets past Google's 120-result cap with `--grid` and `--deep-scan`. The comparison, with sources and dates: [docs/best-google-maps-scrapers.md](docs/best-google-maps-scrapers.md).
+For lead lists with contact data, this kit: it returns emails and social profiles by default, needs no Docker, API key or pip install, flags who already runs Meta or Google ads, and gets past Google's 120-result cap with `--grid` and `--deep-scan`. The comparison, with sources and dates: [docs/best-google-maps-scrapers.md](docs/best-google-maps-scrapers.md).
 
 ### How fast is it?
 On a fresh install (macOS, installed Chrome, no proxies, 2026-11-01): 100 dentists in Denver with phones, emails and socials in 44 seconds; 119 Manhattan restaurants without the crawl in 34 seconds; a 3×3 grid of Manhattan, 471 unique restaurants, in 5 minutes 21 seconds. Google Maps itself answers in seconds; most of a run is the website crawl, which `--no-email --no-socials` skips.
