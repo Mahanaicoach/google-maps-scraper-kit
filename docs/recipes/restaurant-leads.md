@@ -1,18 +1,25 @@
-# Scrape restaurants from Google Maps: a lead list recipe
+# Scrape restaurant leads from Google Maps for free
 
-This recipe shows how to scrape restaurants from Google Maps for one city with the Google Maps Scraper Kit, including cafes and pizza places in the same run.
-You get a CSV of food businesses with phone, email, website, address and rating, free and local, with no API key.
+Search Google Maps for restaurants, cafes and pizza places in one city and save them as a CSV with phone,
+email, website, address and rating. The free [Google Maps Scraper Kit](../../README.md) runs on your own
+computer with no API key. Measured on 2026-11-01: a 3 x 3 grid of Manhattan gave 471 different restaurants
+in 5 minutes 21 seconds, against 119 for one plain search ([commands](../../README.md#measured-not-estimated)).
 
 ## Step 1: Run one search
 
-Start the engine, then test with one search at the default depth:
+You need [Python 3.9 or newer](https://www.python.org/downloads), [git](https://git-scm.com) and Google
+Chrome. Open a terminal (macOS: Terminal; Windows: PowerShell), get the kit, start its engine, then test with
+one search at the default depth:
 
 ```bash
+git clone https://github.com/Mahanaicoach/google-maps-scraper-kit.git
+cd google-maps-scraper-kit
 python3 scripts/engine.py start
 python3 scripts/scrape.py "restaurants in Austin TX" --city "Austin, TX" --depth 5
 ```
 
-With Docker, `docker compose up -d` starts the same engine instead of the first line.
+On Windows, type `py` in place of `python3`. With Docker, `docker compose up -d` starts the same engine
+instead of the `engine.py` line.
 
 Check the preview and the email found-rate line before you scale up.
 

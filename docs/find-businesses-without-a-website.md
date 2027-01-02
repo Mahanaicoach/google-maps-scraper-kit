@@ -8,13 +8,14 @@ python3 scripts/scrape.py "barber shops in Tulsa OK" --city "Tulsa, OK" --depth 
 ```
 
 Measured on 2027-01-02: this command searched 100 barber shops in Tulsa and kept **32 that have a phone
-number and no website**, in 41 seconds. The result is a CSV file you can open in Excel or Google Sheets.
-Setup is [below](#do-it-step-by-step) and takes three commands.
+number and no website**, in 41 seconds. They land in `results-<code>.csv` in the kit folder, which opens
+in Excel or Google Sheets. Setup is [below](#do-it-step-by-step) and takes three commands.
 
 ## Do it step by step
 
 You need [Python 3.9 or newer](https://www.python.org/downloads), [git](https://git-scm.com) and Google
 Chrome. There is no API key and no account. On Windows, type `py` in place of `python3`.
+Open a terminal (macOS: Terminal; Windows: PowerShell).
 
 1. Get the kit and start its engine:
 
@@ -33,7 +34,8 @@ Chrome. There is no API key and no account. On Windows, type `py` in place of `p
 3. Want only businesses that clearly have customers? Add `--min-reviews 10` to the same command. Put all
    your filters in one run, because each run searches Google again.
 
-4. Next week, ask only for new ones. Point `--exclude` at the file you already have:
+4. Next week, ask only for new ones. Replace `results-old.csv` with the name of the file you already have.
+   If nothing is new, the new file has only its header row:
 
    ```bash
    python3 scripts/scrape.py "barber shops in Tulsa OK" --city "Tulsa, OK" --depth 20 --no-website --has-phone --exclude results-old.csv
@@ -42,7 +44,8 @@ Chrome. There is no API key and no account. On Windows, type `py` in place of `p
 ## Which trades to try
 
 The share without a website changes a lot by trade. Each row is one search in Tulsa, Oklahoma, on
-2027-01-02, with `--depth 20`:
+2027-01-02, with `--depth 20`. Google does not return the same number every time, so the barber shop row
+differs a little from the run at the top of this page:
 
 | Trade | No website | Of those, with a phone | With a phone and 10 or more reviews |
 |---|---|---|---|

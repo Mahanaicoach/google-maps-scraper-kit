@@ -32,6 +32,7 @@ for one search.
 ## Do it step by step
 
 You need [Python 3.9 or newer](https://www.python.org/downloads), [git](https://git-scm.com) and Google Chrome. On Windows, type `py` in place of `python3`.
+Open a terminal (macOS: Terminal; Windows: PowerShell).
 
 1. Get the kit and start its engine:
 
@@ -56,10 +57,11 @@ You need [Python 3.9 or newer](https://www.python.org/downloads), [git](https://
    ```
 
 4. Read the lines the grid prints. `cell 3/9: 120 rows` means that tile is full, and 100 rows or more
-   counts as full. Let the kit split full tiles into 4. With a 3 x 3 grid that is at most 45 searches:
+   counts as full. Let the kit split full tiles into 4. With a 3 x 3 grid that is at most 45 searches,
+   at about half a minute each:
 
    ```bash
-   python3 scripts/scrape.py "restaurants in Denver CO" --city "Denver, CO" --deep-scan --depth 20 --no-email --no-socials
+   python3 scripts/scrape.py "dentists in Denver CO" --city "Denver, CO" --deep-scan --depth 20 --no-email --no-socials
    ```
 
 The result is one CSV file in the kit folder, named `results-<code>.csv`. Open it in Excel or Google

@@ -4,7 +4,7 @@ Short guides for the Google Maps Scraper Kit. Each page covers one task with the
 
 ## Guides
 
-- [Google Maps email scraper](google-maps-email-scraper.md): for anyone who needs contact emails and wants to know how the kit finds them.
+- [How to scrape emails from Google Maps](google-maps-email-scraper.md): for anyone who needs contact emails and wants to know how the kit finds them.
 - [How to get more than 120 results from Google Maps](google-maps-more-than-120-results.md): for anyone whose search stops at 120 places.
 - [How to find businesses without a website on Google Maps](find-businesses-without-a-website.md): for web designers and agencies looking for businesses that still need a site.
 - [Google Maps scraper in Python](google-maps-scraper-python.md): for terminal users who want every flag of the CLI in one table.

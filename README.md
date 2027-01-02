@@ -361,7 +361,7 @@ the agent a precise operating manual for it.
 
 One page per job, with the exact commands. Index: [docs/README.md](docs/README.md).
 
-- [Google Maps email scraper: how the kit finds business emails](docs/google-maps-email-scraper.md)
+- [How to scrape emails from Google Maps for free](docs/google-maps-email-scraper.md)
 - [How to get more than 120 results from Google Maps](docs/google-maps-more-than-120-results.md)
 - [How to find businesses without a website on Google Maps](docs/find-businesses-without-a-website.md)
 - [Google Maps scraper in Python: every CLI flag](docs/google-maps-scraper-python.md)

@@ -1,7 +1,7 @@
-# Google Maps email scraper: how to scrape emails from Google Maps for free
+# How to scrape emails from Google Maps for free
 
 Google Maps listings have no email field. To get emails, you collect the listings first and then read
-each business's own website. The free [Google Maps Scraper Kit](../README.md) does both in one command,
+each business's own website. The [Google Maps Scraper Kit](../README.md) is a free Google Maps email scraper that does both in one command,
 on your own computer, with no API key (setup is [below](#run-it)):
 
 ```bash
@@ -14,7 +14,7 @@ email on its website gets an empty cell.
 
 ## How emails are found
 
-Emails are on by default. Google Maps listings carry no email field, so once the Maps job is done the script crawls each business website itself, 16 sites at a time:
+Emails are on by default. Once the Maps search is done, the script reads each business website, 16 sites at a time:
 
 1. It fetches the homepage and reads any email there.
 2. If the homepage shows none, it fetches up to 3 contact and about pages on the same site.
@@ -27,7 +27,8 @@ When the crawl ends, the script prints one found-rate line: how many businesses 
 
 ## Run it
 
-You need [Python 3.9 or newer](https://www.python.org/downloads), [git](https://git-scm.com) and Google Chrome. Get the kit, start its engine once, then run a search:
+You need [Python 3.9 or newer](https://www.python.org/downloads), [git](https://git-scm.com) and Google Chrome. Open a terminal
+(macOS: Terminal; Windows: PowerShell), get the kit, start its engine once, then run a search:
 
 ```bash
 git clone https://github.com/Mahanaicoach/google-maps-scraper-kit.git

@@ -1,18 +1,25 @@
-# Scrape roofing contractors from Google Maps: a lead list recipe
+# Scrape roofing leads from Google Maps for free
 
-This recipe shows how to scrape roofing contractors from Google Maps for one city with the Google Maps Scraper Kit, using one batch job for several search terms.
-You get a CSV of roofers with phone, email, website, address and rating, free and local, with no API key.
+Search Google Maps for roofing contractors in one city and save them as a CSV with phone, email, website,
+address and rating. The free [Google Maps Scraper Kit](../../README.md) runs on your own computer with no
+API key. Measured on 2026-11-01: one Phoenix search, filtered to a rating of 4 or more and a phone number,
+gave 59 roofers, 38 with an email, in 29 seconds ([command](../../README.md#measured-not-estimated)).
 
 ## Step 1: Run one search
 
-Start the engine, then test with one search at the default depth:
+You need [Python 3.9 or newer](https://www.python.org/downloads), [git](https://git-scm.com) and Google
+Chrome. Open a terminal (macOS: Terminal; Windows: PowerShell), get the kit, start its engine, then test with
+one search at the default depth:
 
 ```bash
+git clone https://github.com/Mahanaicoach/google-maps-scraper-kit.git
+cd google-maps-scraper-kit
 python3 scripts/engine.py start
 python3 scripts/scrape.py "roofing contractors in Phoenix AZ" --city "Phoenix, AZ" --depth 5
 ```
 
-With Docker, `docker compose up -d` starts the same engine instead of the first line.
+On Windows, type `py` in place of `python3`. With Docker, `docker compose up -d` starts the same engine
+instead of the `engine.py` line.
 
 Check the preview and the email found-rate line before you scale up.
 

@@ -1,8 +1,9 @@
-# Google Maps scraper in Python: free, no API key, no pip install
+# Google Maps scraper in Python: free, no API key
 
 This Google Maps scraper is a Python command that turns a search and a city into a CSV of businesses. It
 uses only the Python standard library and the Chrome you already have, so there is nothing to `pip
-install` and no Maps API key. Copy these four lines into a terminal:
+install` and no Maps API key. Open a terminal (macOS: Terminal; Windows:
+PowerShell) and copy these four lines:
 
 ```bash
 git clone https://github.com/Mahanaicoach/google-maps-scraper-kit.git
@@ -11,8 +12,8 @@ python3 scripts/engine.py start
 python3 scripts/scrape.py "cafes in Austin TX" --city "Austin, TX" --depth 5
 ```
 
-Measured on 2026-11-01: the same command for dentists in Denver returned 100 places, 98 phone numbers and
-42 emails in 44 seconds. On Windows, type `py` in place of `python3`.
+Measured on 2027-01-02 from a fresh download: 60 cafes, 48 with a phone number and 29 with an email, in 62
+seconds. On Windows, type `py` in place of `python3`.
 
 ## More ways to run it
 
