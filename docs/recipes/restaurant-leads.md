@@ -3,7 +3,7 @@
 Search Google Maps for restaurants, cafes and pizza places in one city and save them as a CSV with phone,
 email, website, address and rating. The free [Google Maps Scraper Kit](../../README.md) runs on your own
 computer with no API key. Measured on 2026-11-01: a 3 x 3 grid of Manhattan gave 471 different restaurants
-in 5 minutes 21 seconds, against 119 for one plain search ([commands](../../README.md#measured-not-estimated)).
+in 5 minutes 21 seconds, without reading their websites for emails, against 119 for one plain search ([commands](../../README.md#measured-not-estimated)).
 
 ## Step 1: Run one search
 
@@ -21,20 +21,19 @@ python3 scripts/scrape.py "restaurants in Austin TX" --city "Austin, TX" --depth
 On Windows, type `py` in place of `python3`. With Docker, `docker compose up -d` starts the same engine
 instead of the `engine.py` line.
 
-Check the preview and the email found-rate line before you scale up.
+Open the CSV and read the "emails found" line in the terminal before you scale up.
 
 ## Step 2: Cover the food categories you sell to
 
 Food businesses sit in many Google Maps categories. A search for restaurants may miss cafes and pizza places. Add each term with `--keyword` to run them as one job and one CSV:
 
 ```bash
-python3 scripts/scrape.py "restaurants in Austin TX" --keyword "cafes in Austin TX" \
-  --keyword "pizza in Austin TX" --city "Austin, TX"
+python3 scripts/scrape.py "restaurants in Austin TX" --keyword "cafes in Austin TX" --keyword "pizza in Austin TX" --city "Austin, TX"
 ```
 
 For a whole city past the ~120 per search cap, add `--grid 3`. It splits the city into 9 map tiles, runs them one at a time and dedupes on `place_id`.
 
-## Step 3: Add price range for qualification
+## Step 3: Add opening hours and booking links
 
 Google's search results carry no price range at the moment, so `price_range` comes back empty. Qualify with `status` (open or closed now), `open_hours` and `reservations` (table-booking links) instead. `--full` keeps all raw columns, including these three. Weekly opening hours work [headless](../../SETUP.md#review-counts-hours-and-reviews) when Google supplies them:
 
@@ -45,8 +44,7 @@ python3 scripts/scrape.py "restaurants in Austin TX" --city "Austin, TX" --full
 To keep the file lean, pick your own columns with `--fields` (the six social columns still follow unless you add `--no-socials`):
 
 ```bash
-python3 scripts/scrape.py "restaurants in Austin TX" --city "Austin, TX" \
-  --fields "title,phone,emails,website,category,status,open_hours,reservations,review_rating"
+python3 scripts/scrape.py "restaurants in Austin TX" --city "Austin, TX" --fields "title,phone,emails,website,category,status,open_hours,reservations,review_rating"
 ```
 
 ## Example output
