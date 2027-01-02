@@ -25,16 +25,15 @@
   <a href="#faq"><b>FAQ</b></a>
 </p>
 
-**A free, open-source Google Maps scraper for lead generation that runs on your own machine.**
-Name a business type and a city. Get back an outreach-ready CSV of business leads from Google Maps
-listings: name, phone number, email, website, category, address, rating and review count, plus
-Instagram, Facebook, LinkedIn, TikTok, YouTube and X links when the site shows them. It works as a
-Google Maps email extractor by default, `--no-website` finds businesses without a website, and
-`--tech` flags who already pays for Meta or Google ads.
+**A free, open-source Google Maps scraper for lead generation that runs on your own computer.** Type a
+business type and a city. You get a CSV of local business leads: name, phone number, email, website, category, address,
+rating and review count, plus Instagram, Facebook, LinkedIn, TikTok, YouTube and X links when the
+site shows them. It works as a Google Maps email extractor, and `--no-website` finds businesses without
+a website. In one measured run, "dentists in Denver" gave 100 businesses, 98 phone numbers and
+42 emails in 44 seconds ([command](#measured-not-estimated)).
 
-A free alternative to the Google Maps API: no API key, no SaaS credits, no data leaving your computer.
-Written in Python, one command starts the engine, with or without Docker. Then run it from the
-terminal, or let Claude Code, Codex or Cursor drive it for you in plain English.
+It is a free alternative to the Google Maps API: no API key, no credits, and your results stay on your
+computer. It is written in Python, uses the Chrome you already have, and needs no Docker. Run it from the terminal, from a form in your browser, or let Claude Code, Codex or Cursor run it in plain English.
 
 <p align="center"><sub>Last verified working: 2027-01-02 on macOS, no Docker: the quick start returned 40 places, 24 emails and 31 with a social profile in 25 seconds. Longest measured session (v2.1.0, 2026-11-01): 2,068 places in 27 jobs from one home IP in 19 minutes, zero rate-limit pages. Also runs on Linux (amd64 and arm64), Windows and Docker.</sub></p>
 
@@ -47,14 +46,17 @@ terminal, or let Claude Code, Codex or Cursor drive it for you in plain English.
   </tr>
 </table>
 
-| Goal | Start here |
+| What you want to do | Where to go |
 |---|---|
 | 🚀 Get a lead list in the next 5 minutes | [Quick start](#quick-start) |
-| 🤖 Let an AI coding agent run the scrape | [Use it with Claude Code or any agent](#use-it-with-claude-code-or-any-agent) |
-| 📦 Scrape many keywords or cities in one job | [Batch jobs](#batch-jobs-and-the-python-cli) |
-| 📋 Know what you get and where it stops | [What you get](#what-you-get) and [Honest limits](#honest-limits) |
-| 🏆 Compare it with gosom, omkarcloud, Apify, Outscraper and chat AIs | [How it compares](#how-it-compares) and [the open-source comparison](docs/best-google-maps-scrapers.md) |
-| 🧑‍🍳 Follow a worked recipe for dentists, roofers or restaurants | [Guides and recipes](docs/README.md) |
+| 📧 Scrape emails from Google Maps listings | [Google Maps email scraper](docs/google-maps-email-scraper.md) |
+| 🗺️ Get more than 120 results from Google Maps | [How to pass the 120 limit](docs/google-maps-more-than-120-results.md) |
+| 🕸️ Find businesses without a website | [List businesses with no website](docs/find-businesses-without-a-website.md) |
+| 🔑 Scrape Google Maps without an API key | [No API key, no quota](docs/google-maps-scraper-no-api-key.md) |
+| 🐍 Scrape Google Maps with Python | [Every CLI flag](docs/google-maps-scraper-python.md) |
+| 🤖 Let an AI agent run the scrape | [Scrape with Claude Code](docs/scrape-google-maps-leads-with-claude-code.md) |
+| 🏆 Compare gosom, omkarcloud, userisaziz and paid tools | [Google Maps scrapers on GitHub, compared](docs/best-google-maps-scrapers.md) |
+| 🧑‍🍳 Build a list for one trade | [Roofers](docs/recipes/roofing-contractor-leads.md), [dentists](docs/recipes/dentist-leads.md), [restaurants](docs/recipes/restaurant-leads.md) |
 
 <sub>Sponsored by [Swiftproxy](https://www.swiftproxy.net/?ref=googlemapsscraperkit), [RapidProxy](https://www.rapidproxy.io/?ref=kit) and [SerpApi](https://serpapi.com/maps-scraper-kit-github). Paid placements; details [below](#sponsored-by).</sub>
 
@@ -62,7 +64,7 @@ terminal, or let Claude Code, Codex or Cursor drive it for you in plain English.
 
 ## Quick start
 
-Requires Python 3.9 or newer and Google Chrome (or Chromium, Edge or Brave). The engine and the
+Requires [Python 3.9 or newer](https://www.python.org/downloads), [git](https://git-scm.com) and Google Chrome (or Chromium, Edge or Brave). The engine and the
 scripts use the Python standard library by default. Optional website rendering adds Playwright
 ([setup](SETUP.md#optional-website-rendering-playwright)); the basic crawl needs no pip install. No browser
 installed? The first start downloads Chrome for Testing once, about 100 MB, checked against a pinned
@@ -359,7 +361,9 @@ the agent a precise operating manual for it.
 
 One page per job, with the exact commands. Index: [docs/README.md](docs/README.md).
 
-- [Google Maps email scraper: how the kit finds business emails](docs/google-maps-email-scraper.md)
+- [How to scrape emails from Google Maps for free](docs/google-maps-email-scraper.md)
+- [How to get more than 120 results from Google Maps](docs/google-maps-more-than-120-results.md)
+- [How to find businesses without a website on Google Maps](docs/find-businesses-without-a-website.md)
 - [Google Maps scraper in Python: every CLI flag](docs/google-maps-scraper-python.md)
 - [Google Maps scraper without an API key](docs/google-maps-scraper-no-api-key.md)
 - [Scrape Google Maps leads with Claude Code](docs/scrape-google-maps-leads-with-claude-code.md)
@@ -420,8 +424,8 @@ LinkedIn, TikTok, YouTube and X links by default. Add `--no-socials` to drop the
 ### How many leads can I scrape?
 Up to about 120 per search. Add `--grid 3` to split the city into 9 map tiles and get past that cap, or
 `--deep-scan` to also split every tile that hits the cap into 4 sub-tiles (slower, marked `!`),
-with duplicates removed. Batch as many keywords as you like in one job. For large or repeated runs,
-add proxies (see [Responsible use](#responsible-use)).
+with duplicates removed. Measured examples: [How to get more than 120 results](docs/google-maps-more-than-120-results.md).
+Batch as many keywords as you like in one job. For large or repeated runs, add proxies (see [Responsible use](#responsible-use)).
 
 ### Does it work on Windows, Linux and Apple Silicon Macs?
 Yes, natively on all three with Python and Chrome, Apple Silicon and Linux arm64 included, or anywhere

@@ -1,20 +1,27 @@
-# Scrape dentists from Google Maps: a lead list recipe
+# Scrape dentist leads from Google Maps for free
 
-This recipe shows how to scrape dentists from Google Maps for one city with the Google Maps Scraper Kit, from a quick test to the whole city.
-You get a CSV of dental practices with phone, email, website, address and rating, free and local, with no API key.
+Search Google Maps for dentists in one city and save them as a CSV with phone, email, website, address and
+rating. The free [Google Maps Scraper Kit](../../README.md) runs on your own computer with no API key.
+Measured on 2026-11-01 with the command in step 1: 100 dentists in Denver, 98 with a phone and 42 with an
+email, in 44 seconds.
 
 ## Step 1: Run one search
 
-Start the engine, then test with one search at the default depth:
+You need [Python 3.9 or newer](https://www.python.org/downloads), [git](https://git-scm.com) and Google
+Chrome. Open a terminal (macOS: Terminal; Windows: PowerShell), get the kit, start its engine, then test with
+one search at the default depth:
 
 ```bash
+git clone https://github.com/Mahanaicoach/google-maps-scraper-kit.git
+cd google-maps-scraper-kit
 python3 scripts/engine.py start
 python3 scripts/scrape.py "dentists in Denver CO" --city "Denver, CO" --depth 5
 ```
 
-With Docker, `docker compose up -d` starts the same engine instead of the first line.
+On Windows, type `py` in place of `python3`. With Docker, `docker compose up -d` starts the same engine
+instead of the `engine.py` line.
 
-Check the preview and the found-rate line for emails. If the rows look right, widen the run.
+Open the CSV and read the "emails found" line in the terminal. If the rows look right, widen the run.
 
 ## Step 2: Cover the whole city
 
@@ -24,9 +31,9 @@ One search stops at about 120 listings. Split the city into a 3 x 3 grid of map 
 python3 scripts/scrape.py "dentists in Denver CO" --city "Denver, CO" --grid 3
 ```
 
-That is 9 jobs, run one at a time. Results are deduped on `place_id`, and rows outside the city box are dropped.
+That is 9 jobs, run one at a time. Results are deduped on `place_id`, and rows far outside the city are dropped.
 
-## Step 3: Add social profiles
+## Step 3: Social profiles (on by default)
 
 Social profiles are on by default. The CSV has `instagram`, `facebook`, `linkedin`, `tiktok`, `youtube` and `x` columns, filled from links on each practice website. Add `--no-socials` if you do not want them:
 
